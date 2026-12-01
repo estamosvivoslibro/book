@@ -23,7 +23,7 @@
   <link rel="preload" href="assets/bookdisplay-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/booksans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/bookserif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/portada-800.webp" imagesrcset="assets/portada-480.webp 480w, assets/portada-800.webp 800w, assets/portada-1000.webp 1000w" imagesizes="(max-width: 620px) 264px, (max-width: 1100px) 315px, 397px" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/libro3d-tapa-700.webp" imagesrcset="assets/libro3d-tapa-400.webp 400w, assets/libro3d-tapa-700.webp 700w" imagesizes="(max-width: 620px) 230px, (max-width: 1100px) 280px, 320px" fetchpriority="high">
   <!-- Al publicar: reemplazar TU-DOMINIO por la dirección real del sitio (3 lugares) -->
   <link rel="canonical" href="https://TU-DOMINIO/">
   <meta property="og:url" content="https://TU-DOMINIO/">
@@ -123,6 +123,52 @@ h1,h2,p{overflow-wrap:break-word}h1,h2{hyphens:manual}.hero-grid>*,.story-grid>*
 .author-contact .contact-email{flex-basis:100%;font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.6vw,2rem)!important;line-height:1.2;color:var(--ink);user-select:all;overflow-wrap:anywhere}
 .button-dark{background:var(--ink);color:var(--yellow);margin:0;text-decoration:none}
 .button-dark:hover{background:#000}
+
+/* Libro en 3D */
+.book3d-scene{--w:320px;--h:calc(var(--w) * 210 / 148);--d:calc(var(--w) * 32.93 / 148);position:relative;width:calc(var(--w) + 120px);height:calc(var(--h) + 70px);display:grid;place-items:center;perspective:1500px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.book3d-scene:active{cursor:grabbing}
+.book3d-scene:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+.book3d-float{transform-style:preserve-3d;animation:b3-float 6s ease-in-out infinite}
+.book3d{--rx:-6deg;--ry:-28deg;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform 700ms cubic-bezier(.2,.8,.2,1)}
+.book3d.is-dragging{transition:none}
+.b3-face{position:absolute;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.b3-front,.b3-back{inset:0;width:100%;height:100%;object-fit:cover;border-radius:1px 3px 3px 1px}
+.b3-front{transform:translateZ(calc(var(--d) / 2))}
+.b3-back{transform:rotateY(180deg) translateZ(calc(var(--d) / 2));border-radius:3px 1px 1px 3px}
+.b3-front::after{content:""}
+.b3-spine{width:var(--d);height:100%;left:calc((var(--w) - var(--d)) / 2);top:0;transform:rotateY(-90deg) translateZ(calc(var(--w) / 2));object-fit:fill}
+.b3-edge{background:repeating-linear-gradient(90deg,#f3f1e7 0 1px,#d9d6c8 1px 2px)}
+.b3-fore{width:var(--d);height:calc(100% - 6px);top:3px;left:calc((var(--w) - var(--d)) / 2);transform:rotateY(90deg) translateZ(calc(var(--w) / 2 - 3px));box-shadow:inset 0 0 18px #0003}
+.b3-top,.b3-bottom{width:calc(100% - 4px);height:var(--d);left:0;top:calc((var(--h) - var(--d)) / 2);background:repeating-linear-gradient(0deg,#f3f1e7 0 1px,#d9d6c8 1px 2px)}
+.b3-top{transform:rotateX(90deg) translateZ(calc(var(--h) / 2 - 2px))}
+.b3-bottom{transform:rotateX(-90deg) translateZ(calc(var(--h) / 2 - 2px))}
+.book3d-shadow{position:absolute;left:50%;bottom:6px;width:calc(var(--w) * .9);height:26px;transform:translateX(-50%);background:radial-gradient(closest-side,#000a,transparent);filter:blur(4px);pointer-events:none;animation:b3-shadow 6s ease-in-out infinite}
+@keyframes b3-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes b3-shadow{0%,100%{opacity:.9;transform:translateX(-50%) scale(1)}50%{opacity:.6;transform:translateX(-50%) scale(.92)}}
+.cover-switch [data-turn]{background:transparent;border:0;border-bottom:2px solid transparent;color:#afb4a6;padding:8px 15px;min-height:44px;font-size:.8125rem}
+.cover-switch [data-turn][aria-pressed=true]{border-bottom-color:var(--yellow);color:var(--yellow)}
+.cover-switch [data-turn]:hover{color:var(--light-text)}
+.link-button{background:none;border:0;padding:0 2px;min-height:24px;color:var(--light-text);text-decoration:underline;text-underline-offset:4px;font-size:inherit}
+.link-button:hover{color:var(--yellow)}
+@media(max-width:1100px){.book3d-scene{--w:280px}}
+@media(max-width:620px){.book3d-scene{--w:230px;width:100%}.cover-switch [data-turn]{font-size:.75rem;padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){.book3d-float,.book3d-shadow{animation:none}.book3d{transition:none}}
+
+/* Ilustraciones */
+.illus-band{background:#000;padding-block:56px 0;overflow:hidden}
+.illus{position:relative;margin:0;overflow:hidden;isolation:isolate}
+.illus img{width:100%;height:auto;display:block}
+.illus-aula{max-width:1080px;margin-inline:auto}
+.illus-aula img{animation:illus-drift 24s ease-in-out infinite alternate;transform-origin:30% 40%}
+.illus-light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(38% 70% at 18% 22%,#fff6c4 0%,#ffe50000 70%),linear-gradient(115deg,#ffe50000 30%,#fff3a033 42%,#ffe50000 55%);opacity:.25;animation:illus-breathe 7s ease-in-out infinite}
+.illus-amigos{margin-top:36px}
+.illus-amigos img{mix-blend-mode:lighten}
+.illus-glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(22% 45% at 50% 16%,#fffbe0 0%,#ffe50000 70%);opacity:.35;animation:illus-flicker 5s ease-in-out infinite}
+@keyframes illus-drift{from{transform:scale(1)}to{transform:scale(1.04) translateX(-1%)}}
+@keyframes illus-breathe{0%,100%{opacity:.12}50%{opacity:.38}}
+@keyframes illus-flicker{0%,100%{opacity:.25}45%{opacity:.5}52%{opacity:.38}60%{opacity:.48}}
+@media(max-width:800px){.illus-band{padding-top:36px}.illus-amigos{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){.illus img,.illus-light,.illus-glow{animation:none}}
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Estamos vivos de milagro", "author": {"@type": "Person", "name": "Daniel Velázquez"}, "inLanguage": "es", "genre": "Novela", "numberOfPages": 546, "description": "Una novela sobre la amistad, el abuso de poder y el valor de no rendirse."}</script>
 </head>
@@ -159,18 +205,27 @@ h1,h2,p{overflow-wrap:break-word}h1,h2{hyphens:manual}.hero-grid>*,.story-grid>*
         </div>
         <figure class="book-showcase">
           <div class="book-stage"><span class="radar" aria-hidden="true"><span class="radar-sweep"></span><span class="radar-blip b1"></span><span class="radar-blip b2"></span></span>
-            <button class="book-object" type="button" data-open-cover aria-label="Ampliar la portada del libro">
-              <span class="book-pages" aria-hidden="true"></span>
-              <span class="book-spine" aria-hidden="true">DANIEL VELÁZQUEZ</span>
-              <img id="hero-cover" src="assets/portada-800.webp" srcset="assets/portada-480.webp 480w, assets/portada-800.webp 800w, assets/portada-1000.webp 1000w" sizes="(max-width: 620px) 264px, (max-width: 1100px) 315px, 397px" alt="Portada de Estamos vivos de milagro: título amarillo sobre negro y una bomba con un reloj" width="1000" height="1420" fetchpriority="high">
-            </button>
+            <div class="book3d-scene" id="book3d-scene" tabindex="0" role="group" aria-roledescription="libro en 3D" aria-label="Estamos vivos de milagro, libro en 3D. Arrastrá o usá las flechas del teclado para girarlo.">
+              <div class="book3d-float">
+                <div class="book3d" id="book3d">
+                  <img class="b3-face b3-front" src="assets/libro3d-tapa-700.webp" srcset="assets/libro3d-tapa-400.webp 400w, assets/libro3d-tapa-700.webp 700w" sizes="(max-width: 620px) 230px, (max-width: 1100px) 280px, 320px" alt="Portada: Estamos vivos de milagro, de Daniel Velázquez" width="700" height="994" fetchpriority="high" draggable="false">
+                  <img class="b3-face b3-back" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-srcset="assets/libro3d-contratapa-400.webp 400w, assets/libro3d-contratapa-700.webp 700w" sizes="(max-width: 620px) 230px, (max-width: 1100px) 280px, 320px" alt="Contraportada con la sinopsis del libro" width="700" height="994" decoding="async" draggable="false">
+                  <img class="b3-face b3-spine" src="assets/libro3d-lomo.webp" alt="" width="134" height="852" decoding="async" draggable="false">
+                  <span class="b3-face b3-edge b3-fore" aria-hidden="true"></span>
+                  <span class="b3-face b3-edge b3-top" aria-hidden="true"></span>
+                  <span class="b3-face b3-edge b3-bottom" aria-hidden="true"></span>
+                </div>
+              </div>
+              <span class="book3d-shadow" aria-hidden="true"></span>
+            </div>
           </div>
           <figcaption class="cover-controls">
-            <div class="cover-switch" role="group" aria-label="Elegir cara del libro">
-              <button type="button" data-cover="front" aria-pressed="true">Portada</button>
-              <button type="button" data-cover="back" aria-pressed="false">Contraportada</button>
+            <div class="cover-switch" role="group" aria-label="Girar el libro">
+              <button type="button" data-turn="front" aria-pressed="true">Portada</button>
+              <button type="button" data-turn="spine" aria-pressed="false">Lomo</button>
+              <button type="button" data-turn="back" aria-pressed="false">Contraportada</button>
             </div>
-            <span class="cover-hint">Tocá la cubierta para ampliarla</span>
+            <span class="cover-hint">Arrastrá el libro para girarlo · <button type="button" class="link-button" data-open-cover>Verlo en grande</button></span>
           </figcaption>
         </figure>
       </div>
@@ -201,6 +256,10 @@ h1,h2,p{overflow-wrap:break-word}h1,h2{hyphens:manual}.hero-grid>*,.story-grid>*
           <p class="section-label">Los amigos</p>
           <h2 id="amigos-titulo">Lista de<br><span class="accent">presentes.</span></h2>
           <p class="friends-intro">Primer día de clases, aula de Geopolítica y Geoeconomía. Llegaron como compañeros. Lo que viene, lo van a enfrentar juntos.</p>
+          <figure class="illus illus-amigos">
+            <img src="assets/ilustracion-amigos-1080.webp" srcset="assets/ilustracion-amigos-640.webp 640w, assets/ilustracion-amigos-1080.webp 1080w" sizes="(max-width: 800px) 100vw, 520px" alt="Ilustración: cinco amigos reunidos bajo un arco iluminado de la facultad" width="1080" height="396" loading="lazy" decoding="async">
+            <span class="illus-glow" aria-hidden="true"></span>
+          </figure>
         </div>
         <div class="roll">
           <p class="roll-caption"><span>Geopolítica y Geoeconomía</span><span>Asistencia</span></p>
@@ -223,6 +282,13 @@ h1,h2,p{overflow-wrap:break-word}h1,h2{hyphens:manual}.hero-grid>*,.story-grid>*
         <p>Para defender la propia dignidad, <br>hay que encontrar el coraje <br>de <span>levantar la voz.</span></p>
       </div>
     </section>
+
+    <div class="illus-band">
+      <figure class="illus illus-aula">
+        <img src="assets/ilustracion-aula-1080.webp" srcset="assets/ilustracion-aula-640.webp 640w, assets/ilustracion-aula-1080.webp 1080w" sizes="(max-width: 1100px) 100vw, 1080px" alt="Ilustración: un aula vacía, iluminada por la luz que entra por las ventanas" width="1080" height="425" loading="lazy" decoding="async">
+        <span class="illus-light" aria-hidden="true"></span>
+      </figure>
+    </div>
 
     <section class="excerpt section-light" id="adelanto" aria-labelledby="adelanto-titulo">
       <div class="wrap">
@@ -696,6 +762,66 @@ window.BOOK_CONFIG = Object.freeze({
     if (status) status.textContent = ok ? 'Correo copiado ✓' : 'Copialo de aquí: ' + email;
     if (ok) { button.textContent = 'Copiado ✓'; setTimeout(() => { button.textContent = 'Copiar el correo'; if (status) status.textContent = ''; }, 2500); }
   }));
+
+  // Libro en 3D: arrastrar, teclado y botones
+  (() => {
+    const scene = document.getElementById('book3d-scene');
+    const book = document.getElementById('book3d');
+    if (!scene || !book) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ry = -28, rx = -6, dragging = false, startX = 0, startY = 0, baseY = 0, baseX = 0, moved = false;
+    const buttons = document.querySelectorAll('[data-turn]');
+    const angles = {front: -28, spine: 62, back: 152};
+    function apply() {
+      book.style.setProperty('--ry', ry + 'deg');
+      book.style.setProperty('--rx', rx + 'deg');
+      const a = ((ry % 360) + 360) % 360;
+      const side = (a > 300 || a < 30) ? 'front' : (a < 120 ? 'spine' : (a < 230 ? 'back' : 'front'));
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.turn === side)));
+    }
+    function turnTo(target) {
+      // gira por el camino más corto
+      const cur = ry; let t = target;
+      while (t - cur > 180) t -= 360;
+      while (cur - t > 180) t += 360;
+      ry = t; rx = -6; apply();
+    }
+    buttons.forEach(b => b.addEventListener('click', () => turnTo(angles[b.dataset.turn])));
+    scene.addEventListener('pointerdown', e => {
+      dragging = true; moved = false; startX = e.clientX; startY = e.clientY; baseY = ry; baseX = rx;
+      book.classList.add('is-dragging'); scene.setPointerCapture(e.pointerId);
+    });
+    scene.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - startX, dy = e.clientY - startY;
+      if (Math.abs(dx) > 3) moved = true;
+      ry = baseY + dx * 0.5;
+      rx = Math.max(-25, Math.min(25, baseX - dy * 0.25));
+      apply();
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false; book.classList.remove('is-dragging');
+      rx = -6; apply();
+    };
+    scene.addEventListener('pointerup', end);
+    scene.addEventListener('pointercancel', end);
+    scene.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { ry -= 30; apply(); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { ry += 30; apply(); e.preventDefault(); }
+    });
+    // Leve giro siguiendo el mouse en escritorio (solo si no se pidió reducir movimiento)
+    if (!reduce && matchMedia('(hover: hover)').matches) {
+      scene.addEventListener('pointerleave', () => { if (!dragging) { rx = -6; apply(); } });
+    }
+    apply();
+    // La contratapa se carga después de la página para no demorar la portada
+    const back = book.querySelector('.b3-back');
+    const loadBack = () => { if (back && back.dataset.srcset) { back.srcset = back.dataset.srcset; back.removeAttribute('data-srcset'); } };
+    if (document.readyState === 'complete') setTimeout(loadBack, 300); else addEventListener('load', () => setTimeout(loadBack, 300));
+    scene.addEventListener('pointerdown', loadBack, {once:true});
+    buttons.forEach(btn => btn.addEventListener('click', loadBack, {once:true}));
+  })();
 
   const offlineFallback = document.getElementById('leer');
   if (supportsDialog) offlineFallback.hidden = true;
