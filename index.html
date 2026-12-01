@@ -61,24 +61,9 @@ h1,h2,p{overflow-wrap:break-word}h1,h2{hyphens:manual}.hero-grid>*,.story-grid>*
 
 .offline-fallback{padding:72px 0;background:var(--paper);color:var(--text)}
 
-/* Ficha del libro y disponibilidad */
 .story-questions{margin-top:36px;padding-left:22px;border-left:3px solid var(--yellow)}
 .story-questions p{font-family:var(--serif);font-size:1.25rem;line-height:1.45;color:var(--text)}
 .story-questions p+p{margin-top:.8em}
-.book-details{background:var(--paper);color:var(--text);padding-block:100px}
-.details-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:start}
-.book-details h2{color:var(--text)}
-.details-pitch{font-family:var(--serif);font-size:1.3rem;line-height:1.45;color:var(--muted);margin-top:24px;max-width:460px}
-.availability{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}
-.availability-pending{flex-basis:100%;font-size:1rem;line-height:1.6;max-width:460px}
-.availability-pending strong{display:block;font-size:1.05rem}
-.button-dark{background:var(--ink);color:var(--yellow);margin:0;text-decoration:none}
-.button-dark:hover{background:#000}
-.details-list{margin:0;border-top:1px solid var(--line-light)}
-.details-list div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding-block:16px;border-bottom:1px solid var(--line-light)}
-.details-list dt{font-size:.8125rem;color:var(--muted);padding-top:2px}
-.details-list dd{margin:0;font-size:1rem}
-@media(max-width:800px){.book-details{padding-block:62px}.details-grid{grid-template-columns:1fr}.details-list div{grid-template-columns:110px 1fr}}
 
 /* Progreso de lectura */
 .reader-progress{position:sticky;top:0;z-index:3;height:3px;background:transparent}
@@ -136,6 +121,8 @@ h1,h2,p{overflow-wrap:break-word}h1,h2{hyphens:manual}.hero-grid>*,.story-grid>*
 .author-email a{color:var(--text)}
 .copy-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .author-contact .contact-email{flex-basis:100%;font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.6vw,2rem)!important;line-height:1.2;color:var(--ink);user-select:all;overflow-wrap:anywhere}
+.button-dark{background:var(--ink);color:var(--yellow);margin:0;text-decoration:none}
+.button-dark:hover{background:#000}
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Estamos vivos de milagro", "author": {"@type": "Person", "name": "Daniel Velázquez"}, "inLanguage": "es", "genre": "Novela", "numberOfPages": 546, "description": "Una novela sobre la amistad, el abuso de poder y el valor de no rendirse."}</script>
 </head>
@@ -151,7 +138,6 @@ h1,h2,p{overflow-wrap:break-word}h1,h2{hyphens:manual}.hero-grid>*,.story-grid>*
         <a href="#amigos">Los amigos</a>
         <a href="#adelanto">El adelanto</a>
         <a href="#autor">El autor</a>
-        <a href="#libro">El libro</a>
         <a class="nav-cta" href="#leer" data-open-reader>Empezar a leer</a>
       </nav>
     </div>
@@ -169,7 +155,7 @@ h1,h2,p{overflow-wrap:break-word}h1,h2{hyphens:manual}.hero-grid>*,.story-grid>*
             <a class="button button-yellow" href="#leer" data-open-reader>Leer un adelanto</a>
             <a class="text-link" href="#novela">Conocer la historia</a>
           </div>
-          <a class="purchase-link" href="#libro" data-purchase hidden>Comprar el libro</a>
+          <a class="purchase-link" href="#adelanto" data-purchase hidden>Comprar el libro</a>
         </div>
         <figure class="book-showcase">
           <div class="book-stage"><span class="radar" aria-hidden="true"><span class="radar-sweep"></span><span class="radar-blip b1"></span><span class="radar-blip b2"></span></span>
@@ -283,30 +269,8 @@ h1,h2,p{overflow-wrap:break-word}h1,h2{hyphens:manual}.hero-grid>*,.story-grid>*
 
     <section class="reading-invitation" aria-labelledby="invitacion-titulo">
       <div class="wrap invitation-grid">
-        <div><p class="section-label">Una noche de pesadilla</p><h2 id="invitacion-titulo">La primera página<br><span class="accent">te espera.</span></h2><p>Todo comienza en una base aérea en Laredo.<br>Lo que sigue se descubre leyendo.</p><a class="button button-yellow" href="#leer" data-open-reader>Empezar a leer</a><a class="purchase-link" href="#libro" data-purchase hidden>Comprar el libro</a></div>
+        <div><p class="section-label">Una noche de pesadilla</p><h2 id="invitacion-titulo">La primera página<br><span class="accent">te espera.</span></h2><p>Todo comienza en una base aérea en Laredo.<br>Lo que sigue se descubre leyendo.</p><a class="button button-yellow" href="#leer" data-open-reader>Empezar a leer</a><a class="purchase-link" href="#adelanto" data-purchase hidden>Comprar el libro</a></div>
         <figure class="page-preview"><a href="#leer" data-open-reader aria-label="Leer Una noche de pesadilla, primer capítulo"><img src="assets/primera-pagina-700.webp" srcset="assets/primera-pagina-480.webp 480w, assets/primera-pagina-700.webp 700w" sizes="(max-width: 800px) 90vw, 360px" alt="Primera página del capítulo Una noche de pesadilla" width="700" height="981" loading="lazy"></a><figcaption>Las primeras páginas de <em>Estamos vivos de milagro</em></figcaption></figure>
-      </div>
-    </section>
-    <section class="book-details section-light" id="libro" aria-labelledby="libro-titulo">
-      <div class="wrap details-grid">
-        <div>
-          <p class="section-label">El libro</p>
-          <h2 id="libro-titulo">Para tener<br>en las manos.</h2>
-          <p class="details-pitch">Una novela sobre la amistad, el abuso de poder y el valor de no rendirse.</p>
-          <div class="availability">
-            <p class="availability-pending" data-purchase-pending><strong>Muy pronto a la venta.</strong> Mientras tanto, podés leer el primer capítulo completo.</p>
-            <a class="button button-dark" href="#libro" data-purchase hidden>Comprar el libro</a>
-            <a class="text-link dark-link" href="#leer" data-open-reader>Leer el primer capítulo</a>
-          </div>
-        </div>
-        <dl class="details-list">
-          <div><dt>Título</dt><dd>Estamos vivos de milagro</dd></div>
-          <div><dt>Autor</dt><dd>Daniel Velázquez</dd></div>
-          <div><dt>Género</dt><dd>Novela</dd></div>
-          <div><dt>Idioma</dt><dd>Español</dd></div>
-          <div><dt>Extensión</dt><dd>546 páginas</dd></div>
-          <div><dt>Formato</dt><dd>Impreso, A5 (14,8 × 21 cm)</dd></div>
-        </dl>
       </div>
     </section>
   </main>
@@ -695,7 +659,6 @@ window.BOOK_CONFIG = Object.freeze({
         link.textContent = window.BOOK_CONFIG.purchaseLabel || 'Comprar el libro';
         link.removeAttribute('hidden');
       });
-      if (url.protocol === 'https:') document.querySelectorAll('[data-purchase-pending]').forEach(el => { el.hidden = true; });
     } catch { /* A sales link is shown only when a real HTTPS destination is configured. */ }
   }
 
